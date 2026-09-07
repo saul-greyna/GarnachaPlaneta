@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Garnacha Planeta - Sistema Profesional de Comandas y KDS</title>
+  <meta name="description" content="Sistema profesional para gestión de comandas de restaurante y terminal de cocina KDS.">
+  
+  <!-- Tipografía Profesional Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <main id="app-container">
+
+    <!-- CABECERA GENERAL -->
+    <header class="app-header">
+      <button class="brand-logo-btn" id="btn-header-home" title="Ir a Bienvenida">
+        <div class="brand-icon">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2c2 4 4 6 4 9a4 4 0 0 1-8 0c0-3 2-5 4-9z"/>
+            <path d="M3 18h18"/>
+            <path d="M5 21h14"/>
+          </svg>
+        </div>
+        <div class="brand-titles">
+          <span class="brand-title">
+            <span class="brand-garnacha">Garnacha</span>
+            <span class="brand-planeta">Planeta</span>
+          </span>
+          <span class="brand-tagline">Terminal Operativo</span>
+        </div>
+      </button>
+
+      <div class="header-actions">
+        <button class="station-switcher-btn" id="btn-quick-switch">
+          <span id="current-station-name">Estación</span>
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m16 3 4 4-4 4"/>
+            <path d="M20 7H4"/>
+            <path d="m8 21-4-4 4-4"/>
+            <path d="M4 17h16"/>
+          </svg>
+          <span class="active-orders-pill" id="header-orders-count">0</span>
+        </button>
+        <button class="view-toggle-mode-btn" id="btn-toggle-wide" title="Alternar Vista Móvil / Amplia">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="20" height="14" x="2" y="3" rx="2"/>
+            <line x1="8" y1="21" x2="16" y2="21"/>
+            <line x1="12" y1="17" x2="12" y2="21"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- VISTA 1: PANTALLA DE BIENVENIDA (SELECCIÓN DE ESTACIÓN) -->
+    <section id="view-welcome" class="view-panel active">
+      <div class="welcome-screen">
+        <div class="status-online-badge">
+          <span class="pulse-dot"></span>
+          <span>Terminal en Línea • Turno Comercial Activo</span>
+        </div>
+
+        <div>
+          <h1 class="welcome-hero-title">
+            Panel de Operaciones<br>
+            <span style="color:var(--garnacha-primary);">Garnacha</span>
+            <span style="color:var(--planeta-primary);">Planeta</span>
+          </h1>
+          <p class="welcome-hero-desc">
+            Punto de venta y control de pedidos en tiempo real. Selecciona tu estación de servicio para comenzar:
+          </p>
+        </div>
+
+        <div class="station-selection-grid">
+          <!-- Tarjeta Mesero -->
+          <article class="station-card station-waiter" id="btn-select-waiter-station" role="button" tabindex="0">
+            <div class="station-card-icon">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+                <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+                <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+              </svg>
+            </div>
+            <div class="station-card-body">
+              <span class="station-badge-label">Terminal de Salón</span>
+              <h2 class="station-card-title">Estación de Sala y Mesas</h2>
+              <p class="station-card-desc">
+                Control de 12 mesas en sala, registro de comandas, notas personalizadas y monitor de cocina.
+              </p>
+            </div>
+            <div class="station-arrow-icon">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14"/>
+                <path d="m12 5 7 7-7 7"/>
+              </svg>
+            </div>
+          </article>
+
+          <!-- Tarjeta Cocina KDS -->
+          <article class="station-card station-kitchen" id="btn-select-kitchen-station" role="button" tabindex="0">
+            <div class="station-card-icon">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 13.8a4.5 4.5 0 0 1-2.6-4 4.5 4.5 0 0 1 7.2-3.6 4.5 4.5 0 0 1 6.8 0 4.5 4.5 0 0 1 7.2 3.6 4.5 4.5 0 0 1-2.6 4"/>
+                <path d="M6 17h12"/>
+                <path d="M6 21h12"/>
+                <path d="M6 14v7"/>
+                <path d="M18 14v7"/>
+              </svg>
+            </div>
+            <div class="station-card-body">
+              <span class="station-badge-label">Sistema KDS</span>
+              <h2 class="station-card-title">Estación de Cocina Central</h2>
+              <p class="station-card-desc">
+                Pantalla KDS con pedidos cronológicos, folios secuenciales, especificaciones y gestión de avance.
+              </p>
+            </div>
+            <div class="station-arrow-icon">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14"/>
+                <path d="m12 5 7 7-7 7"/>
+              </svg>
+            </div>
+          </article>
+        </div>
+
+        <div class="welcome-kpi-bar">
+          <div class="welcome-kpi-item">
+            <span class="welcome-kpi-val" id="welcome-kpi-folio">#100</span>
+            <span class="welcome-kpi-lbl">Último Folio</span>
+          </div>
+          <div class="welcome-kpi-item">
+            <span class="welcome-kpi-val" id="welcome-kpi-occupied" style="color:var(--planeta-primary);">0</span>
+            <span class="welcome-kpi-lbl">Mesas Activas</span>
+          </div>
+          <div class="welcome-kpi-item">
+            <span class="welcome-kpi-val" id="welcome-kpi-kitchen" style="color:var(--garnacha-primary);">0</span>
+            <span class="welcome-kpi-lbl">En Cocina</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISTA 2: ESTACIÓN MESERO (MAPA Y MONITOR) -->
+    <section id="view-waiter" class="view-panel">
+      <!-- Pestañas Mesero -->
+      <nav class="waiter-tabs-bar">
+        <button class="waiter-tab-btn active" id="tab-btn-map" data-tab="map">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+          </svg>
+          <span>Control de Sala</span>
+        </button>
+        <button class="waiter-tab-btn" id="tab-btn-monitor" data-tab="monitor">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12 6 12 12 16 14"/>
+          </svg>
+          <span>Pedidos en Cocina</span>
+          <span class="waiter-tab-badge" id="waiter-monitor-badge">0</span>
+        </button>
+      </nav>
+
+      <!-- Subvista A: Mapa de 12 Mesas -->
+      <div id="waiter-subview-map">
+        <div class="map-summary-header">
+          <div class="map-title-row">
+            <h2 class="map-title">
+              <span>Distribución de Mesas</span>
+            </h2>
+            <div class="map-counter-pills">
+              <button class="counter-pill pill-free" id="filter-free-btn">
+                <span class="status-dot dot-free"></span>
+                <span>Disponibles:</span>
+                <strong id="counter-free-val">12</strong>
+              </button>
+              <button class="counter-pill pill-occupied" id="filter-occupied-btn">
+                <span class="status-dot dot-occupied"></span>
+                <span>Ocupadas:</span>
+                <strong id="counter-occupied-val">0</strong>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="tables-grid-wrapper">
+          <div class="tables-grid" id="tables-grid-container"></div>
+        </div>
+      </div>
+
+      <!-- Subvista B: Monitor de Pedidos en Cocina -->
+      <div id="waiter-subview-monitor" style="display:none;">
+        <div class="waiter-kds-monitor">
+          <div class="kds-monitor-header">
+            <div class="kds-monitor-icon-wrap">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="12" y1="16" x2="12" y2="12"/>
+                <line x1="12" y1="8" x2="12.01" y2="8"/>
+              </svg>
+            </div>
+            <p>
+              <strong>Seguimiento de Producción en Vivo:</strong> Monitorea el progreso de los pedidos enviados. Al cambiar a estado <strong>LISTO</strong>, acude a retirar la orden para su servicio inmediato.
+            </p>
+          </div>
+
+          <div class="waiter-orders-list" id="waiter-orders-list-container"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISTA 3: COMANDA DE LA MESA SELECCIONADA -->
+    <section id="view-order" class="view-panel">
+      <div class="order-view-topbar">
+        <button class="back-btn" id="btn-back-to-map">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m12 19-7-7 7-7"/>
+            <path d="M19 12H5"/>
+          </svg>
+          <span>Volver a Sala</span>
+        </button>
+
+        <div class="order-header-info">
+          <div class="order-table-title" id="order-current-table-name">Mesa 01</div>
+          <div class="order-folio-pill" id="order-current-status-tag">Mesa Libre</div>
+        </div>
+      </div>
+
+      <div class="order-body-scroll">
+        <!-- Carta de Antojitos Mexicanos -->
+        <div>
+          <div class="section-title-wrap">
+            <h3 class="section-title">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 2v6a3 3 0 0 1-3 3 3 3 0 0 1-3-3V2"/>
+                <path d="M15 2v10"/>
+                <path d="M15 12v10"/>
+                <path d="M6 2v20"/>
+                <path d="M9 2a3 3 0 0 1-3 3 3 3 0 0 1-3-3V2z"/>
+              </svg>
+              <span>Carta de Antojitos y Especialidades</span>
+            </h3>
+            <span class="section-tag">Selección Rápida</span>
+          </div>
+
+          <div class="quick-menu-grid" id="quick-menu-items"></div>
+        </div>
+
+        <!-- Desglose de la Comanda -->
+        <div class="comanda-card-box">
+          <div class="section-title-wrap">
+            <h3 class="section-title">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/>
+                <path d="M8 7h8"/>
+                <path d="M8 11h8"/>
+                <path d="M8 15h5"/>
+              </svg>
+              <span>Desglose de Comanda</span>
+            </h3>
+            <span class="section-tag" id="comanda-items-count-badge">0 artículos</span>
+          </div>
+
+          <div class="comanda-items-list" id="comanda-items-rows"></div>
+
+          <!-- Campo de Especificaciones del Cliente -->
+          <div class="notes-section-box">
+            <label class="notes-header-label" for="client-specifications-input">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/>
+                <line x1="12" y1="9" x2="12" y2="13"/>
+                <line x1="12" y1="17" x2="12.01" y2="17"/>
+              </svg>
+              <span>Instrucciones Especiales para Cocina:</span>
+            </label>
+            <textarea
+              id="client-specifications-input"
+              class="customer-notes-textarea"
+              placeholder="Escribe observaciones de preparación (ej: sin cebolla, salsa aparte, bien dorado...)"
+              rows="2"
+            ></textarea>
+
+            <div class="quick-chips-wrap">
+              <button type="button" class="quick-note-chip" data-chip="Sin cebolla">Sin cebolla</button>
+              <button type="button" class="quick-note-chip" data-chip="Salsa aparte">Salsa aparte</button>
+              <button type="button" class="quick-note-chip" data-chip="Bien dorado">Bien dorado</button>
+              <button type="button" class="quick-note-chip" data-chip="Sin cilantro">Sin cilantro</button>
+              <button type="button" class="quick-note-chip" data-chip="Con todo">Con todo</button>
+              <button type="button" class="quick-note-chip" data-chip="Poco picante">Poco picante</button>
+            </div>
+          </div>
+
+          <!-- Totales Reactivos -->
+          <div class="totals-breakdown-card">
+            <div class="totals-line">
+              <span>Subtotal alimentos</span>
+              <span id="order-subtotal-display">$0.00</span>
+            </div>
+            <div class="totals-line">
+              <span>IVA local (16% incluido)</span>
+              <span id="order-tax-display">$0.00</span>
+            </div>
+            <div class="totals-line grand-total">
+              <span>Total a Liquidar</span>
+              <span class="total-amount-highlight" id="order-total-display">$0.00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Barra Inferior de Acciones: Cobrar (Rojo) y Enviar a Cocina (Verde) -->
+      <footer class="bottom-order-bar">
+        <button class="btn-action-comanda btn-charge-close" id="btn-trigger-charge">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="20" height="14" x="2" y="5" rx="2"/>
+            <line x1="2" y1="10" x2="22" y2="10"/>
+          </svg>
+          <span>Cobrar y Cerrar</span>
+        </button>
+
+        <button class="btn-action-comanda btn-send-kitchen" id="btn-trigger-send">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 13.8a4.5 4.5 0 0 1-2.6-4 4.5 4.5 0 0 1 7.2-3.6 4.5 4.5 0 0 1 6.8 0 4.5 4.5 0 0 1 7.2 3.6 4.5 4.5 0 0 1-2.6 4"/>
+            <path d="M6 17h12"/>
+            <path d="M6 21h12"/>
+            <path d="M6 14v7"/>
+            <path d="M18 14v7"/>
+          </svg>
+          <span>Enviar a Cocina</span>
+        </button>
+      </footer>
+    </section>
+
+    <!-- VISTA 4: ESTACIÓN COCINA (KDS CRONOLÓGICO) -->
+    <section id="view-kitchen" class="view-panel">
+      <div class="kds-header-bar">
+        <div class="kds-title-row">
+          <h2 class="kds-main-title">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 13.8a4.5 4.5 0 0 1-2.6-4 4.5 4.5 0 0 1 7.2-3.6 4.5 4.5 0 0 1 6.8 0 4.5 4.5 0 0 1 7.2 3.6 4.5 4.5 0 0 1-2.6 4"/>
+              <path d="M6 17h12"/>
+              <path d="M6 21h12"/>
+              <path d="M6 14v7"/>
+              <path d="M18 14v7"/>
+            </svg>
+            <span>KDS Producción Central</span>
+          </h2>
+          <div class="kds-clock-badge">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+            <span id="kds-live-clock">12:00 PM</span>
+          </div>
+        </div>
+
+        <div class="kds-filters-row">
+          <button class="kds-filter-pill active" data-filter="all">Todas (<span id="kds-count-all">0</span>)</button>
+          <button class="kds-filter-pill" data-filter="pendiente">Pendientes (<span id="kds-count-pending">0</span>)</button>
+          <button class="kds-filter-pill" data-filter="preparando">En Preparación (<span id="kds-count-prep">0</span>)</button>
+          <button class="kds-filter-pill" data-filter="listo">Listas (<span id="kds-count-ready">0</span>)</button>
+        </div>
+      </div>
+
+      <div class="kds-orders-container" id="kds-orders-grid"></div>
+    </section>
+
+    <!-- MODAL DE COBRO Y CIERRE -->
+    <div class="modal-backdrop" id="checkout-modal-backdrop">
+      <div class="checkout-sheet">
+        <div class="modal-top-bar">
+          <h3 class="modal-headline">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="20" height="14" x="2" y="5" rx="2"/>
+              <line x1="2" y1="10" x2="22" y2="10"/>
+            </svg>
+            <span>Cobro y Liquidación</span>
+          </h3>
+          <button class="btn-close-modal" id="btn-close-checkout" aria-label="Cerrar modal">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="modal-bill-summary">
+          <div class="modal-bill-label">Total a Liquidar • <span id="modal-table-label">Mesa 01</span></div>
+          <div class="modal-bill-total" id="modal-bill-amount">$0.00</div>
+        </div>
+
+        <div>
+          <span style="font-size:0.8rem; font-weight:700; color:var(--text-secondary); margin-bottom:8px; display:block;">
+            Método de Pago:
+          </span>
+          <div class="payment-methods-selector">
+            <button class="btn-pay-method active" data-method="cash">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="20" height="12" x="2" y="6" rx="2"/>
+                <circle cx="12" cy="12" r="2"/>
+                <line x1="6" y1="12" x2="6.01" y2="12"/>
+                <line x1="18" y1="12" x2="18.01" y2="12"/>
+              </svg>
+              <span>Efectivo</span>
+            </button>
+            <button class="btn-pay-method" data-method="card">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="20" height="14" x="2" y="5" rx="2"/>
+                <line x1="2" y1="10" x2="22" y2="10"/>
+              </svg>
+              <span>Tarjeta</span>
+            </button>
+            <button class="btn-pay-method" data-method="transfer">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="14" height="20" x="5" y="2" rx="2"/>
+                <line x1="12" y1="18" x2="12.01" y2="18"/>
+              </svg>
+              <span>Transferencia</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Calculadora de Cambio -->
+        <div class="cash-calculator-box" id="modal-cash-box">
+          <span style="font-size:0.75rem; font-weight:700; color:var(--text-secondary);">Monto Recibido en Efectivo:</span>
+          <div class="cash-pills-row">
+            <button class="btn-cash-quick" data-cash="exact">Monto Exacto</button>
+            <button class="btn-cash-quick" data-cash="100">$100</button>
+            <button class="btn-cash-quick" data-cash="200">$200</button>
+            <button class="btn-cash-quick" data-cash="500">$500</button>
+          </div>
+          <div class="cash-change-display-row">
+            <span>Cambio a devolver:</span>
+            <span class="cash-change-num" id="modal-change-num">$0.00</span>
+          </div>
+        </div>
+
+        <button class="btn-confirm-checkout" id="btn-confirm-checkout-action">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+          <span>Confirmar Cobro y Liberar Mesa</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- NOTIFICACIÓN TOAST PROFESIONAL -->
+    <div id="toast-banner">
+      <span id="toast-icon"></span>
+      <span id="toast-text">Acción realizada</span>
+    </div>
+
+  </main>
+
+  <!-- SCRIPTS MODULARES -->
+  <script src="js/state.js"></script>
+  <script src="js/views.js"></script>
+  <script src="js/comanda.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
