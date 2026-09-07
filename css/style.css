@@ -1,0 +1,1996 @@
+/* ==========================================================================
+   GARNACHA PLANETA - SISTEMA DE DISEÑO PROFESIONAL DE RESTAURANTE
+   Estilo: Gastronomía contemporánea, Gastro-POS & KDS Corporativo
+   Tipografía: Plus Jakarta Sans (Números tabulares para folios y montos)
+   Paleta: Grafito pizarra (#0f172a), Carmesí maduro (#b91c1c), Verde bosque (#15803d)
+   ========================================================================== */
+
+:root {
+  /* Fondos y Superficies */
+  --bg-body: #ffffff;
+  --bg-surface: #ffffff;
+  --bg-canvas: #f8fafc;
+  --bg-subtle: #f1f5f9;
+  --bg-card: #ffffff;
+  
+  /* Bordes */
+  --border-light: #e2e8f0;
+  --border-medium: #cbd5e1;
+  --border-strong: #94a3b8;
+
+  /* Tipografía */
+  --font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --text-main: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --text-white: #ffffff;
+
+  /* Verde Garnacha: Acciones afirmativas, envío y listo */
+  --garnacha-primary: #15803d;
+  --garnacha-accent: #16a34a;
+  --garnacha-light: #f0fdf4;
+  --garnacha-border: #bbf7d0;
+  --garnacha-dark: #14532d;
+  --garnacha-glow: rgba(21, 128, 61, 0.16);
+
+  /* Rojo Planeta: Alertas, comandas activas, ocupadas y cobro */
+  --planeta-primary: #b91c1c;
+  --planeta-accent: #dc2626;
+  --planeta-light: #fef2f2;
+  --planeta-border: #fecaca;
+  --planeta-dark: #7f1d1d;
+  --planeta-glow: rgba(185, 28, 28, 0.16);
+
+  /* Estados de Mesa */
+  --table-free-bg: #ffffff;
+  --table-free-border: #cbd5e1;
+  --table-free-badge: #f1f5f9;
+  --table-free-text: #475569;
+
+  /* KDS En preparación (Ámbar Artesanal) */
+  --prep-amber: #b45309;
+  --prep-accent: #d97706;
+  --prep-light: #fffbeb;
+  --prep-border: #fde68a;
+  --prep-dark: #78350f;
+
+  /* Sombras y Elevación */
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-sm: 0 2px 4px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 6px 14px -2px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 12px 24px -4px rgba(15, 23, 42, 0.12);
+  --shadow-floating: 0 18px 36px -6px rgba(15, 23, 42, 0.18);
+
+  /* Radios de borde */
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+  --radius-full: 9999px;
+
+  /* Transición */
+  --transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Reset y Base */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--bg-canvas);
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  overflow-x: hidden;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Soporte para números tabulares en datos cuantitativos */
+.welcome-kpi-val,
+.table-number,
+.table-amount-bold,
+.comanda-item-subtotal,
+.total-amount-highlight,
+.modal-bill-total,
+.cash-change-num,
+.kds-folio-badge,
+.kds-item-qty,
+.waiter-order-folio {
+  font-feature-settings: "tnum" 1, "cv05" 1;
+}
+
+/* ==========================================================================
+   SISTEMA DE ICONOGRAFÍA VECTORIAL SVG
+   ========================================================================== */
+.ui-icon {
+  display: inline-block;
+  vertical-align: middle;
+  stroke-width: 2;
+  stroke: currentColor;
+  fill: none;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   CONTENEDOR PRINCIPAL
+   ========================================================================== */
+#app-container {
+  width: 100%;
+  max-width: 520px;
+  min-height: 100vh;
+  background-color: var(--bg-body);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  box-shadow: 0 0 40px rgba(15, 23, 42, 0.08);
+  border-left: 1px solid var(--border-light);
+  border-right: 1px solid var(--border-light);
+  transition: max-width 0.25s ease;
+}
+
+#app-container.wide-mode {
+  max-width: 1080px;
+}
+
+/* ==========================================================================
+   CABECERA PRINCIPAL (APP HEADER)
+   ========================================================================== */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 80;
+  background-color: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-light);
+  padding: 11px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand-logo-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  text-align: left;
+  padding: 0;
+}
+
+.brand-icon {
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+  border: 1px solid #334155;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #38bdf8;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.18);
+  transition: var(--transition);
+}
+
+.brand-logo-btn:hover .brand-icon {
+  transform: translateY(-1px);
+  border-color: #64748b;
+}
+
+.brand-titles {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-title {
+  font-size: 1.12rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+.brand-garnacha {
+  color: var(--text-main);
+}
+
+.brand-planeta {
+  color: var(--planeta-primary);
+  margin-left: 1px;
+}
+
+.brand-tagline {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-top: 1px;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.station-switcher-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-full);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.station-switcher-btn:hover,
+.station-switcher-btn:active {
+  background-color: #e2e8f0;
+  color: var(--text-main);
+  border-color: var(--border-medium);
+}
+
+.active-orders-pill {
+  background-color: var(--planeta-primary);
+  color: white;
+  font-size: 0.72rem;
+  font-weight: 800;
+  border-radius: var(--radius-full);
+  padding: 2px 7px;
+  min-width: 20px;
+  text-align: center;
+}
+
+.kds-ready-pill {
+  background-color: var(--garnacha-primary);
+  color: white;
+  font-size: 0.72rem;
+  font-weight: 800;
+  border-radius: var(--radius-full);
+  padding: 2px 7px;
+  min-width: 20px;
+  text-align: center;
+}
+
+.view-toggle-mode-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-light);
+  background: var(--bg-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--text-secondary);
+  transition: var(--transition);
+}
+
+.view-toggle-mode-btn:hover {
+  background: #e2e8f0;
+  color: var(--text-main);
+  border-color: var(--border-medium);
+}
+
+/* ==========================================================================
+   PANELES DE VISTA
+   ========================================================================== */
+.view-panel {
+  display: none;
+  flex-direction: column;
+  flex: 1;
+  width: 100%;
+  padding-bottom: 24px;
+}
+
+.view-panel.active {
+  display: flex;
+  animation: viewFadeIn 0.2s ease-out;
+}
+
+@keyframes viewFadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   VISTA 1: PANTALLA DE BIENVENIDA (SELECCIÓN DE ESTACIÓN)
+   ========================================================================== */
+.welcome-screen {
+  padding: 32px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 26px;
+}
+
+.status-online-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  background-color: var(--garnacha-light);
+  color: var(--garnacha-dark);
+  font-size: 0.74rem;
+  font-weight: 700;
+  border: 1px solid var(--garnacha-border);
+  letter-spacing: 0.02em;
+}
+
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--garnacha-accent);
+  box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.6);
+  animation: pulseAnim 2s infinite;
+}
+
+@keyframes pulseAnim {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.7); }
+  70% { transform: scale(1); box-shadow: 0 0 0 7px rgba(22, 163, 74, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(22, 163, 74, 0); }
+}
+
+.welcome-hero-title {
+  font-size: 1.85rem;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.18;
+  color: var(--text-main);
+}
+
+.welcome-hero-desc {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  max-width: 400px;
+  line-height: 1.45;
+  margin-top: 8px;
+}
+
+.station-selection-grid {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.station-card {
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 20px 18px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  cursor: pointer;
+  text-align: left;
+  transition: var(--transition);
+  box-shadow: var(--shadow-xs);
+}
+
+.station-card:hover,
+.station-card:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.station-card.station-waiter {
+  border-color: #d1fae5;
+}
+
+.station-card.station-waiter:hover {
+  border-color: var(--garnacha-accent);
+  background-color: #fafdfb;
+}
+
+.station-card.station-kitchen {
+  border-color: #fee2e2;
+}
+
+.station-card.station-kitchen:hover {
+  border-color: var(--planeta-accent);
+  background-color: #fffdfd;
+}
+
+.station-card-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: var(--transition);
+}
+
+.station-waiter .station-card-icon {
+  background-color: var(--garnacha-light);
+  color: var(--garnacha-primary);
+  border: 1px solid var(--garnacha-border);
+}
+
+.station-kitchen .station-card-icon {
+  background-color: var(--planeta-light);
+  color: var(--planeta-primary);
+  border: 1px solid var(--planeta-border);
+}
+
+.station-card:hover .station-card-icon {
+  transform: scale(1.05);
+}
+
+.station-card-body {
+  flex: 1;
+}
+
+.station-badge-label {
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 3px;
+  display: block;
+}
+
+.station-waiter .station-badge-label {
+  color: var(--garnacha-primary);
+}
+
+.station-kitchen .station-badge-label {
+  color: var(--planeta-primary);
+}
+
+.station-card-title {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--text-main);
+  letter-spacing: -0.015em;
+  margin-bottom: 4px;
+}
+
+.station-card-desc {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.38;
+}
+
+.station-arrow-icon {
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.18s ease, color 0.18s ease;
+}
+
+.station-card:hover .station-arrow-icon {
+  transform: translateX(4px);
+  color: var(--text-main);
+}
+
+.welcome-kpi-bar {
+  width: 100%;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  text-align: center;
+}
+
+.welcome-kpi-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.welcome-kpi-val {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.welcome-kpi-lbl {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* ==========================================================================
+   VISTA 2: ESTACIÓN MESERO (CONTROL DE SALA Y MONITOR)
+   ========================================================================== */
+.waiter-tabs-bar {
+  display: flex;
+  background-color: var(--bg-subtle);
+  border-bottom: 1px solid var(--border-light);
+  padding: 6px 14px;
+  gap: 8px;
+  position: sticky;
+  top: 63px;
+  z-index: 60;
+}
+
+.waiter-tab-btn {
+  flex: 1;
+  padding: 9px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  background: transparent;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: var(--transition);
+}
+
+.waiter-tab-btn.active {
+  background-color: var(--bg-surface);
+  color: var(--text-main);
+  border-color: var(--border-light);
+  box-shadow: var(--shadow-xs);
+}
+
+.waiter-tab-badge {
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: var(--radius-full);
+  background-color: var(--garnacha-primary);
+  color: white;
+}
+
+.waiter-tab-badge.pending {
+  background-color: var(--planeta-primary);
+}
+
+.map-summary-header {
+  padding: 16px 18px 8px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.map-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.map-title {
+  font-size: 1.12rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.map-counter-pills {
+  display: flex;
+  gap: 8px;
+}
+
+.counter-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: var(--radius-full);
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.dot-free {
+  background-color: #94a3b8;
+}
+
+.dot-occupied {
+  background-color: var(--planeta-primary);
+}
+
+.counter-pill.pill-free {
+  background-color: var(--bg-subtle);
+  color: var(--text-secondary);
+  border-color: var(--border-light);
+}
+
+.counter-pill.pill-occupied {
+  background-color: var(--planeta-light);
+  color: var(--planeta-dark);
+  border-color: var(--planeta-border);
+}
+
+/* Grilla de 12 Mesas */
+.tables-grid-wrapper {
+  padding: 10px 18px 24px 18px;
+}
+
+.tables-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+@media (min-width: 640px) {
+  .tables-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.table-tile {
+  background-color: var(--bg-surface);
+  border-radius: var(--radius-md);
+  padding: 14px 12px;
+  min-height: 116px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  position: relative;
+  transition: var(--transition);
+  box-shadow: var(--shadow-xs);
+  text-align: left;
+}
+
+.table-tile:hover,
+.table-tile:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Mesa Disponible: Estilo sobrio y limpio */
+.table-tile.status-libre {
+  background-color: var(--table-free-bg);
+  border: 1.5px dashed var(--table-free-border);
+  color: var(--table-free-text);
+}
+
+.table-tile.status-libre:hover {
+  border-color: var(--border-strong);
+  background-color: var(--bg-subtle);
+}
+
+.table-tile.status-libre .table-status-tag {
+  background-color: var(--table-free-badge);
+  color: var(--text-muted);
+}
+
+/* Mesa Ocupada: Resalte profesional en Carmesí */
+.table-tile.status-ocupada {
+  background-color: #fffdfd;
+  border: 1.5px solid var(--planeta-accent);
+  box-shadow: 0 2px 8px rgba(185, 28, 28, 0.08);
+}
+
+.table-tile.status-ocupada .table-status-tag {
+  background-color: var(--planeta-primary);
+  color: white;
+}
+
+.table-tile-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.table-number {
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-main);
+}
+
+.table-status-tag {
+  font-size: 0.65rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: var(--radius-full);
+  letter-spacing: 0.04em;
+}
+
+.table-tile-body {
+  margin: 6px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.table-folio-tag {
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--planeta-primary);
+}
+
+.table-timer-tag {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.table-free-hint {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.table-free-subhint {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+.table-tile-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--border-light);
+  padding-top: 6px;
+  margin-top: 4px;
+  font-size: 0.76rem;
+}
+
+.table-items-count {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.table-amount-bold {
+  font-weight: 800;
+  color: var(--planeta-dark);
+}
+
+.table-tile.status-libre .table-amount-bold {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   MONITOR DE AVANCE EN COCINA (VISTA MESERO)
+   ========================================================================== */
+.waiter-kds-monitor {
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.kds-monitor-header {
+  background: var(--garnacha-light);
+  border: 1px solid var(--garnacha-border);
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.kds-monitor-icon-wrap {
+  color: var(--garnacha-primary);
+  display: flex;
+  align-items: center;
+}
+
+.kds-monitor-header p {
+  font-size: 0.82rem;
+  color: var(--garnacha-dark);
+  line-height: 1.4;
+}
+
+.waiter-orders-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.monitor-empty-state,
+.comanda-empty,
+.kds-empty-state {
+  padding: 38px 16px;
+  text-align: center;
+  color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.empty-icon-box {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-full);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.empty-title {
+  font-weight: 800;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+.empty-desc {
+  font-size: 0.8rem;
+  max-width: 320px;
+  line-height: 1.4;
+}
+
+.waiter-order-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: var(--shadow-xs);
+  transition: var(--transition);
+}
+
+.waiter-order-card.ready-state {
+  border: 1.5px solid var(--garnacha-accent);
+  background-color: #f7fdf9;
+}
+
+.waiter-order-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.waiter-order-folio {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.waiter-order-table {
+  font-weight: 700;
+  color: var(--text-secondary);
+  margin-left: 6px;
+}
+
+.waiter-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.status-icon-wrap {
+  display: flex;
+  align-items: center;
+}
+
+.waiter-status-badge.status-pendiente {
+  background-color: var(--planeta-light);
+  color: var(--planeta-dark);
+  border: 1px solid var(--planeta-border);
+}
+
+.waiter-status-badge.status-preparando {
+  background-color: var(--prep-light);
+  color: var(--prep-dark);
+  border: 1px solid var(--prep-border);
+}
+
+.waiter-status-badge.status-listo {
+  background-color: var(--garnacha-primary);
+  color: white;
+}
+
+.waiter-order-items-compact {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.waiter-order-note-box {
+  font-size: 0.78rem;
+  color: #9a3412;
+  background: #fff7ed;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid #fed7aa;
+}
+
+.waiter-order-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border-light);
+  padding-top: 8px;
+}
+
+.order-time-stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.btn-view-order-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  padding: 4px 9px;
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.btn-view-order-link:hover {
+  background: var(--border-light);
+  color: var(--text-main);
+}
+
+/* ==========================================================================
+   VISTA 3: COMANDA DE MESA SELECCIONADA
+   ========================================================================== */
+.order-view-topbar {
+  padding: 12px 18px;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-light);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 63px;
+  z-index: 60;
+}
+
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-light);
+  padding: 7px 13px;
+  border-radius: var(--radius-full);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.back-btn:hover {
+  background-color: #e2e8f0;
+  color: var(--text-main);
+  border-color: var(--border-medium);
+}
+
+.order-header-info {
+  text-align: right;
+}
+
+.order-table-title {
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-main);
+}
+
+.order-folio-pill {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--planeta-primary);
+}
+
+.order-body-scroll {
+  padding: 16px 18px 120px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.section-title-wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.section-title {
+  font-size: 0.95rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-main);
+  letter-spacing: -0.01em;
+}
+
+.section-tag {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: var(--radius-full);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-light);
+}
+
+/* Catálogo de Antojitos Mexicanos (Cards Profesionales) */
+.quick-menu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+@media (min-width: 460px) {
+  .quick-menu-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.antojito-btn {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: var(--shadow-xs);
+  text-align: left;
+  font-family: inherit;
+}
+
+.antojito-btn:hover,
+.antojito-btn:active {
+  border-color: var(--garnacha-accent);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.antojito-top {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2px;
+}
+
+.antojito-category-tag {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  background: var(--bg-subtle);
+  padding: 2px 6px;
+  border-radius: var(--radius-xs);
+}
+
+.antojito-add-pill {
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-full);
+  background-color: var(--garnacha-light);
+  color: var(--garnacha-primary);
+  font-size: 0.88rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+
+.antojito-btn:hover .antojito-add-pill {
+  background-color: var(--garnacha-primary);
+  color: white;
+}
+
+.antojito-name {
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--text-main);
+  line-height: 1.25;
+}
+
+.antojito-price {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--garnacha-primary);
+}
+
+/* Desglose de Comanda */
+.comanda-card-box {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  box-shadow: var(--shadow-xs);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.comanda-items-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.comanda-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  background: var(--bg-subtle);
+  border-radius: var(--radius-sm);
+  gap: 10px;
+  border: 1px solid var(--border-light);
+}
+
+.comanda-item-meta {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.comanda-item-title {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.comanda-item-unit {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.stepper-controls {
+  display: flex;
+  align-items: center;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-full);
+  padding: 2px;
+  gap: 4px;
+}
+
+.step-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-full);
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+
+.step-btn:hover,
+.step-btn:active {
+  background: var(--bg-subtle);
+}
+
+.step-btn.btn-minus {
+  color: var(--planeta-primary);
+}
+
+.step-btn.btn-plus {
+  color: var(--garnacha-primary);
+}
+
+.step-qty-val {
+  min-width: 22px;
+  text-align: center;
+  font-size: 0.88rem;
+  font-weight: 800;
+}
+
+.comanda-item-subtotal {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--text-main);
+  min-width: 65px;
+  text-align: right;
+}
+
+/* Instrucciones Especiales para Cocina */
+.notes-section-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: #fffdfb;
+  border: 1.5px solid #fed7aa;
+  border-radius: var(--radius-md);
+  padding: 14px;
+}
+
+.notes-header-label {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #9a3412;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.customer-notes-textarea {
+  width: 100%;
+  min-height: 64px;
+  border: 1px solid #fdba74;
+  border-radius: var(--radius-sm);
+  padding: 9px 12px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  color: var(--text-main);
+  background-color: #ffffff;
+  resize: vertical;
+  outline: none;
+  user-select: text;
+  line-height: 1.4;
+}
+
+.customer-notes-textarea:focus {
+  border-color: #ea580c;
+  box-shadow: 0 0 0 2px rgba(234, 88, 12, 0.18);
+}
+
+.quick-chips-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.quick-note-chip {
+  background-color: #ffffff;
+  border: 1px solid #fed7aa;
+  border-radius: var(--radius-full);
+  padding: 5px 11px;
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #9a3412;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.quick-note-chip:hover,
+.quick-note-chip:active {
+  background-color: #ffedd5;
+  border-color: #f97316;
+  color: #c2410c;
+  transform: translateY(-1px);
+}
+
+/* Totales Reactivos */
+.totals-breakdown-card {
+  border-top: 1px dashed var(--border-medium);
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.totals-line {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.totals-line.grand-total {
+  margin-top: 6px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-light);
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.total-amount-highlight {
+  color: var(--planeta-primary);
+  font-size: 1.35rem;
+}
+
+/* Barra Inferior Fija de Acciones */
+.bottom-order-bar {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 520px;
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(14px);
+  border-top: 1px solid var(--border-light);
+  padding: 12px 18px;
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 12px;
+  z-index: 70;
+  box-shadow: var(--shadow-floating);
+}
+
+#app-container.wide-mode .bottom-order-bar {
+  max-width: 1080px;
+}
+
+.btn-action-comanda {
+  border: none;
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-action-comanda:hover,
+.btn-action-comanda:active {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-charge-close {
+  background-color: var(--planeta-primary);
+  color: white;
+  box-shadow: 0 4px 12px var(--planeta-glow);
+}
+
+.btn-charge-close:hover {
+  background-color: #991b1b;
+}
+
+.btn-send-kitchen {
+  background-color: var(--garnacha-primary);
+  color: white;
+  box-shadow: 0 4px 12px var(--garnacha-glow);
+}
+
+.btn-send-kitchen:hover {
+  background-color: #166534;
+}
+
+/* ==========================================================================
+   VISTA 4: ESTACIÓN COCINA (KDS CRONOLÓGICO)
+   ========================================================================== */
+.kds-header-bar {
+  padding: 14px 18px;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-light);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  position: sticky;
+  top: 63px;
+  z-index: 60;
+}
+
+.kds-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.kds-main-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  letter-spacing: -0.02em;
+}
+
+.kds-clock-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-light);
+}
+
+.kds-filters-row {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+
+.kds-filter-pill {
+  padding: 6px 13px;
+  border-radius: var(--radius-full);
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-light);
+  color: var(--text-secondary);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: var(--transition);
+}
+
+.kds-filter-pill:hover {
+  border-color: var(--border-medium);
+}
+
+.kds-filter-pill.active {
+  background-color: var(--text-main);
+  color: white;
+  border-color: var(--text-main);
+}
+
+.kds-orders-container {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+#app-container.wide-mode .kds-orders-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  #app-container.wide-mode .kds-orders-container {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.kds-order-card {
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: var(--shadow-xs);
+  transition: var(--transition);
+  position: relative;
+}
+
+.kds-order-card.status-card-pendiente {
+  border-color: var(--planeta-border);
+  background: #fffdfd;
+}
+
+.kds-order-card.status-card-preparando {
+  border-color: var(--prep-border);
+  background: #fffefb;
+}
+
+.kds-order-card.status-card-listo {
+  border-color: var(--garnacha-border);
+  background: #f8fdf9;
+}
+
+.kds-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 1px solid var(--border-light);
+  padding-bottom: 10px;
+}
+
+.kds-folio-badge {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--planeta-primary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.kds-table-badge {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--text-main);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-light);
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+}
+
+.kds-time-elapsed {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 3px;
+}
+
+.kds-items-table {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.kds-item-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-light);
+}
+
+.kds-item-qty {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--planeta-dark);
+  background: white;
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-sm);
+  padding: 2px 8px;
+  min-width: 34px;
+  text-align: center;
+}
+
+.kds-item-name {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text-main);
+  flex: 1;
+}
+
+/* Instrucción de Cocina en KDS */
+.kds-notes-highlight-box {
+  background-color: #fef2f2;
+  border: 1.5px solid #ef4444;
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  box-shadow: 0 2px 6px rgba(239, 68, 68, 0.08);
+}
+
+.kds-notes-label {
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: #b91c1c;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.kds-notes-text {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #7f1d1d;
+  line-height: 1.35;
+}
+
+/* Botones de Estado KDS */
+.kds-status-actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.kds-state-btn {
+  padding: 9px 4px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-light);
+  background-color: var(--bg-surface);
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  transition: var(--transition);
+}
+
+.kds-state-btn:hover {
+  transform: translateY(-1px);
+}
+
+.kds-state-btn.btn-kds-pendiente {
+  border-color: var(--planeta-border);
+  color: var(--planeta-dark);
+}
+
+.kds-state-btn.btn-kds-pendiente.active {
+  background-color: var(--planeta-primary);
+  color: white;
+  border-color: var(--planeta-primary);
+}
+
+.kds-state-btn.btn-kds-preparando {
+  border-color: var(--prep-border);
+  color: var(--prep-dark);
+}
+
+.kds-state-btn.btn-kds-preparando.active {
+  background-color: var(--prep-amber);
+  color: white;
+  border-color: var(--prep-dark);
+}
+
+.kds-state-btn.btn-kds-listo {
+  border-color: var(--garnacha-border);
+  color: var(--garnacha-dark);
+}
+
+.kds-state-btn.btn-kds-listo.active {
+  background-color: var(--garnacha-primary);
+  color: white;
+  border-color: var(--garnacha-primary);
+}
+
+.kds-card-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 4px;
+}
+
+.btn-kds-archive {
+  background: transparent;
+  border: 1px solid var(--border-medium);
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: var(--transition);
+}
+
+.btn-kds-archive:hover {
+  background-color: var(--bg-subtle);
+  color: var(--text-main);
+  border-color: var(--border-strong);
+}
+
+/* ==========================================================================
+   MODAL DE COBRO Y LIQUIDACIÓN
+   ========================================================================== */
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(5px);
+  z-index: 120;
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.modal-backdrop.show {
+  display: flex;
+  animation: modalFadeIn 0.2s ease-out;
+}
+
+@keyframes modalFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.checkout-sheet {
+  background: var(--bg-surface);
+  width: 100%;
+  max-width: 520px;
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  padding: 22px 22px 32px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  box-shadow: var(--shadow-floating);
+  animation: sheetSlideUp 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+@keyframes sheetSlideUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+.modal-top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-headline {
+  font-size: 1.15rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  letter-spacing: -0.015em;
+}
+
+.btn-close-modal {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-light);
+  background: var(--bg-subtle);
+  font-size: 0.95rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  transition: var(--transition);
+}
+
+.btn-close-modal:hover {
+  background: #e2e8f0;
+  color: var(--text-main);
+}
+
+.modal-bill-summary {
+  background: var(--planeta-light);
+  border: 1px solid var(--planeta-border);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  text-align: center;
+}
+
+.modal-bill-label {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--planeta-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.modal-bill-total {
+  font-size: 2.1rem;
+  font-weight: 900;
+  color: var(--planeta-primary);
+  margin-top: 2px;
+}
+
+.payment-methods-selector {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.btn-pay-method {
+  border: 1.5px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 12px 8px;
+  background: var(--bg-surface);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 750;
+  color: var(--text-secondary);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.btn-pay-method:hover {
+  border-color: var(--border-medium);
+}
+
+.btn-pay-method.active {
+  border-color: var(--garnacha-primary);
+  background-color: var(--garnacha-light);
+  color: var(--garnacha-dark);
+  box-shadow: 0 0 0 2px rgba(21, 128, 61, 0.2);
+}
+
+.cash-calculator-box {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cash-pills-row {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+}
+
+.btn-cash-quick {
+  padding: 7px 12px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-medium);
+  background: white;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 750;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: var(--transition);
+}
+
+.btn-cash-quick:hover {
+  background-color: #f1f5f9;
+  border-color: var(--border-strong);
+}
+
+.cash-change-display-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.88rem;
+  font-weight: 700;
+  border-top: 1px solid var(--border-light);
+  padding-top: 8px;
+}
+
+.cash-change-num {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--garnacha-primary);
+}
+
+.btn-confirm-checkout {
+  background-color: var(--garnacha-primary);
+  color: white;
+  border: none;
+  border-radius: var(--radius-md);
+  padding: 15px;
+  font-family: inherit;
+  font-size: 0.98rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 4px 14px var(--garnacha-glow);
+  transition: var(--transition);
+}
+
+.btn-confirm-checkout:hover {
+  background-color: #166534;
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   NOTIFICACIÓN TOAST PROFESIONAL
+   ========================================================================== */
+#toast-banner {
+  position: fixed;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-90px);
+  background-color: #0f172a;
+  color: white;
+  padding: 10px 18px;
+  border-radius: var(--radius-full);
+  font-size: 0.82rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  z-index: 200;
+  transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.26s;
+  opacity: 0;
+  pointer-events: none;
+  max-width: 90vw;
+}
+
+#toast-banner.show {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
+
+#toast-banner.success {
+  background-color: #14532d;
+  border-color: #22c55e;
+}
+
+#toast-banner.alert {
+  background-color: #7f1d1d;
+  border-color: #ef4444;
+}
+
+#toast-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
