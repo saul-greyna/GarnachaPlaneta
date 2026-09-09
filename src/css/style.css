@@ -650,10 +650,8 @@ body {
   gap: 12px;
 }
 
-@media (min-width: 640px) {
-  .tables-grid {
-    grid-template-columns: repeat(4, 1fr);
-  }
+#app-container.wide-mode .tables-grid {
+  grid-template-columns: repeat(4, 1fr);
 }
 
 .table-tile {
