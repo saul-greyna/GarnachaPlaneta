@@ -1,0 +1,15 @@
+.git
+.github
+node_modules
+dist
+coverage
+.env*
+*.log
+.idea
+.vscode
+.vs
+.DS_Store
+Thumbs.db
+docker-compose.yml
+compose.yaml
+Dockerfile
